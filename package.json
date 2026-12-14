@@ -1,0 +1,22 @@
+{
+  "name": "matchwise-student-resume-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A student-focused resume and job match analyzer",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "express": "^5.1.0",
+    "mammoth": "^1.8.0",
+    "multer": "^2.0.2",
+    "pdf-parse": "^2.4.5"
+  }
+}

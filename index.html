@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6250ea">
+  <meta name="description" content="Get a student-friendly resume match, practical skill suggestions, and free places to start learning.">
+  <title>Matchwise — Your student career sidekick</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="resumeAnalyzer.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="app-view" class="app-page">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Matchwise home">
+        <img class="brand-logo" src="matchwise-logo.png" alt="Matchwise">
+      </a>
+      <div class="workspace-label"><span class="workspace-dot"></span> Student workspace</div>
+    </header>
+
+    <section class="dashboard">
+      <div id="app-error" class="app-error" role="alert" hidden></div>
+      <section class="welcome-card" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</div>
+          <h1 id="welcome-title">Your future called.<br><span>It says you’ve got this.</span></h1>
+          <p>Find out how your experience lines up with a role—and get a plan for what to learn next.</p>
+          <div class="welcome-pills"><span>🎓 Made for students</span><span>✨ Practical next steps</span></div>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-document"><span class="art-avatar">☺</span><span class="art-line line-long"></span><span class="art-line line-mid"></span><span class="art-line line-short"></span><span class="art-check">✓</span></div>
+          <div class="art-badge">✦ you’re on your way</div>
+          <span class="art-star art-star-one">✦</span><span class="art-star art-star-two">✳</span>
+        </div>
+      </section>
+
+      <div class="steps-row" aria-label="Three steps to your insights">
+        <div class="step-item"><span class="step-number">1</span><span>Add your resume</span></div>
+        <span class="step-connector" aria-hidden="true"></span>
+        <div class="step-item"><span class="step-number">2</span><span>Paste a job post</span></div>
+        <span class="step-connector" aria-hidden="true"></span>
+        <div class="step-item"><span class="step-number">3</span><span>Get your game plan</span></div>
+      </div>
+
+      <div class="analyzer-grid">
+        <section class="input-panel panel" aria-labelledby="input-title">
+          <div class="panel-heading">
+            <div class="panel-number">01</div>
+            <div><h2 id="input-title">Let’s find your match</h2><p>Use a real listing for the most helpful feedback.</p></div>
+          </div>
+
+          <div class="field-label-row"><label for="resume-file">Your resume</label><span class="optional-tag">PDF, DOCX, TXT, or MD</span></div>
+          <div class="upload-area" id="upload-area" role="button" tabindex="0" aria-label="Choose a resume file">
+            <input id="resume-file" type="file" accept=".pdf,.docx,.txt,.md,.text,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown" hidden>
+            <div class="upload-icon" aria-hidden="true"><span>↑</span></div>
+            <div class="upload-copy"><strong id="upload-title">Drop your resume here</strong><span>or <button class="text-button" id="browse-button" type="button">choose a file</button></span></div>
+            <span class="file-hint" id="file-hint">Up to 5 MB · We don’t save your resume</span>
+          </div>
+          <p class="selected-file" id="selected-file" hidden></p>
+          <div class="field-divider"><span>OR PASTE YOUR RESUME TEXT</span></div>
+          <div class="form-field resume-text-field">
+            <label class="sr-only" for="resume-text">Resume text</label>
+            <textarea id="resume-text" rows="5" maxlength="100000" placeholder="No polished resume yet? Paste your experience, class projects, volunteering, clubs, or part-time work. It all counts."></textarea>
+            <div class="character-count"><span id="resume-count">0</span> characters</div>
+          </div>
+
+          <div class="form-field job-field">
+            <div class="field-label-row"><label for="job-description">Job or internship description</label><span class="required-tag">Required</span></div>
+            <textarea id="job-description" rows="6" maxlength="100000" placeholder="Paste the role description here—responsibilities and qualifications help us find the right skills to highlight."></textarea>
+            <div class="character-count"><span id="job-count">0</span> characters</div>
+          </div>
+          <p class="analysis-error" id="analysis-error" role="alert" hidden></p>
+          <button id="analyze-button" class="button button-primary analyze-button" type="button">
+            <span class="analyze-icon" aria-hidden="true">✦</span><span>Show me my match</span><span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">🛡</span> Your resume is analyzed for this request and never saved to the database.</p>
+        </section>
+
+        <section class="results-panel panel" id="results-panel" aria-live="polite">
+          <div class="panel-heading result-heading">
+            <div class="panel-number number-soft">02</div>
+            <div><h2>Your match & next steps</h2><p>No judgment—just a helpful place to start.</p></div>
+          </div>
+          <div id="empty-results" class="empty-state">
+            <div class="empty-illustration" aria-hidden="true">
+              <div class="empty-paper"><span class="paper-top"></span><span></span><span></span><span></span><span></span></div>
+              <div class="empty-magnifier">✦</div><span class="empty-star">✳</span>
+            </div>
+            <span class="empty-tag">YOUR PERSONAL GAME PLAN</span>
+            <h3>Your next big thing starts with a first step.</h3>
+            <p>Add your resume and a role you’re curious about. We’ll show what already fits and where you can grow.</p>
+            <div class="empty-pills"><span>Skills you already have</span><span>New things to learn</span><span>Free places to start</span></div>
+          </div>
+          <div id="analysis-results" class="analysis-results" hidden>
+            <div class="score-area">
+              <div class="score-ring" id="score-ring">
+                <span class="score-emoji" id="score-emoji" aria-hidden="true">🌱</span>
+                <div class="score-center"><strong id="score-value">0%</strong><span>match</span></div>
+              </div>
+              <div class="score-copy">
+                <div class="score-label-row"><span class="score-label">YOUR ROLE MATCH</span><span class="score-reaction" id="score-reaction">Starting out</span></div>
+                <h3 id="score-title"></h3>
+                <p id="score-description"></p>
+              </div>
+            </div>
+            <p class="score-explainer">An estimate based on skills and role keywords—not a prediction of hiring decisions.</p>
+            <div class="result-divider"></div>
+            <div class="skills-section"><div class="section-title"><h3>Skills you already bring</h3><span class="skill-count" id="matched-count">0</span></div><div class="skill-list" id="matched-skills"></div></div>
+            <div class="skills-section"><div class="section-title"><h3>Skills to explore next</h3><span class="skill-count skill-count-warm" id="missing-count">0</span></div><div class="skill-list" id="missing-skills"></div></div>
+            <div class="next-steps-box"><div class="next-steps-icon" aria-hidden="true">🧭</div><div><h3>Your game plan</h3><ul id="suggestions"></ul></div></div>
+            <div class="resources-section"><div class="resources-heading"><span class="resource-heading-icon" aria-hidden="true">📚</span><div><h3>Where to learn & try it</h3><p>Free starting points and student-sized project ideas.</p></div></div><div class="resource-list" id="learning-resources"></div></div>
+            <p class="results-disclaimer">You don’t need every skill on day one. Focus on the ones that fit your interests and experience.</p>
+          </div>
+        </section>
+      </div>
+      <footer class="dashboard-footer"><span>Matchwise <span class="footer-dot">·</span> Small steps count.</span><span>Built for your next chapter ✦</span></footer>
+    </section>
+  </main>
+</body>
+</html>
